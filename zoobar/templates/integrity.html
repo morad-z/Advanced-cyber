@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block title %}Blockchain Integrity Monitor{% endblock %}
+{% block content %}
+<div style="padding: 20px; border: 2px solid #333; border-radius: 8px; background-color: {% if not enabled %}#e2e3e5{% elif success %}#d4edda{% else %}#f8d7da{% endif %}; color: #333;">
+    <h2>Blockchain Integrity Status</h2>
+    <p><strong>Blockchain Protection:</strong> 
+        <span style="color: {% if enabled %}green{% else %}red{% endif %};">
+            {% if enabled %}ACTIVE (Recording Transfers){% else %}INACTIVE (Transfers Bypassing Ledger){% endif %}
+        </span>
+    </p>
+
+    <form method="POST">
+        {% if enabled %}
+            <input type="submit" name="toggle" value="Disable Blockchain Protection" style="background: #dc3545; color: white; padding: 10px; border: none; cursor: pointer;">
+        {% else %}
+            <input type="submit" name="toggle" value="Enable Blockchain Protection" style="background: #28a745; color: white; padding: 10px; border: none; cursor: pointer;">
+        {% endif %}
+    </form>
+
+    <hr>
+
+    <h3>Audit Results</h3>
+    {% if not enabled %}
+        <p style="font-size: 1.2em; color: #6c757d; font-weight: bold;">⏸️ SYSTEM OFFLINE</p>
+    {% elif success %}
+        <p style="font-size: 1.2em; color: green; font-weight: bold;">✅ SYSTEM SECURE</p>
+    {% else %}
+        <p style="font-size: 1.2em; color: red; font-weight: bold;">❌ TAMPERING DETECTED!</p>
+    {% endif %}
+
+    <ul>
+    {% for msg in messages %}
+        <li style="margin-bottom: 5px;">{{ msg }}</li>
+    {% endfor %}
+    </ul>
+
+    <div style="margin-top: 20px;">
+        <button onclick="location.reload();" style="padding: 5px 15px;">Run New Audit</button>
+    </div>
+</div>
+{% endblock %}
